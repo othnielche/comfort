@@ -1,0 +1,14 @@
+{
+  "name": "Penpot AI Assistant",
+  "description": "AI-powered design assistant that can create shapes, modify designs, and help with your creative workflow.",
+  "host": "http://localhost:4501",
+  "code": "plugin.js",
+  "icon": "/icon.png",
+  "permissions": [
+    "content:read",
+    "content:write",
+    "library:read",
+    "library:write"
+  ]
+}
+

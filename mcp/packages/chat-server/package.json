@@ -1,0 +1,41 @@
+{
+  "name": "mcp-chat-server",
+  "version": "0.1.0",
+  "description": "Chat-oriented MCP backend for Penpot agentic design assistant",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=esm --outfile=dist/index.js --external:ws --external:express --external:openai --external:pino",
+    "start": "node dist/index.js",
+    "start:dev": "node --import ts-node/register src/index.ts",
+    "types:check": "tsc --noEmit",
+    "clean": "rm -rf dist/"
+  },
+  "keywords": [
+    "mcp",
+    "penpot",
+    "chat",
+    "server"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^4.77.0",
+    "pino": "^9.10.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@penpot/mcp-common": "workspace:../common",
+    "@types/express": "^4.17.0",
+    "@types/node": "^20.0.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.25.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  },
+  "ts-node": {
+    "esm": true
+  }
+}
+

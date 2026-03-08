@@ -4,3 +4,5 @@ packages:
     - "./packages/common"
     - "./packages/server"
     - "./packages/plugin"
+    - "./packages/chat-server"
+    - "./packages/chat-plugin"

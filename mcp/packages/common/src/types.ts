@@ -83,3 +83,73 @@ export interface ExecuteCodeTaskResultData<T> {
      */
     log: string;
 }
+
+/**
+ * Chat message sent from a plugin UI to the server.
+ *
+ * Used to initiate or continue an LLM-driven assistant conversation.
+ */
+export interface ChatMessageRequest {
+    /**
+     * Discriminator for chat messages in the WebSocket protocol.
+     */
+    type: "chat";
+
+    /**
+     * Identifier for the logical chat session.
+     */
+    sessionId: string;
+
+    /**
+     * Raw user prompt text.
+     */
+    text: string;
+}
+
+/**
+ * Streaming chunk of assistant text sent from server to plugin UI.
+ *
+ * Enables token-by-token rendering in the chat panel.
+ */
+export interface ChatStreamChunk {
+    /**
+     * Discriminator for streaming chat chunks.
+     */
+    type: "chat-stream";
+
+    /**
+     * Identifier of the chat session this chunk belongs to.
+     */
+    sessionId: string;
+
+    /**
+     * Partial text delta from the LLM.
+     */
+    delta: string;
+
+    /**
+     * Indicates whether this is the final chunk for the current message.
+     */
+    done: boolean;
+}
+
+/**
+ * Status update for long‑running operations (e.g. tool calls) sent
+ * from server to plugin UI.
+ */
+export interface ChatStatusUpdate {
+    /**
+     * Discriminator for status updates.
+     */
+    type: "chat-status";
+
+    /**
+     * Identifier of the chat session this status refers to.
+     */
+    sessionId: string;
+
+    /**
+     * Human‑readable status text to display in the UI.
+     */
+    text: string;
+}
